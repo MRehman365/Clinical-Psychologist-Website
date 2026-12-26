@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clinical Psychologist Website
 
-## Getting Started
+A single-page website for Mahroz Dawood, Clinical Psychologist and CBT Therapist. It presents her services, specialties and approach, and lets visitors request a session.
 
-First, run the development server:
+## Features
+
+- Responsive layout with a slide-in mobile menu
+- Smooth scrolling, with text that rises into place as you scroll
+- Reduced-motion support
+- Booking form that opens the visitor's email app with the details filled in
+- All copy and contact details in one file, `lib/site.ts`
+
+## Built with
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Lenis.
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Before going live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+In `lib/site.ts`:
 
-## Learn More
+- Set `email` to the real address. The booking form sends to it.
+- Set `portrait` to a real photo.
+- Fill in `phone`, `location` and `linkedin` if you want them shown.
 
-To learn more about Next.js, take a look at the following resources:
+## Images
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The photos of the woman are AI-generated placeholders and do not show Mahroz Dawood. The remaining photos are CC0 stock images.

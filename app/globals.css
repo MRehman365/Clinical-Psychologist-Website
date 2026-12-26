@@ -1,26 +1,257 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "lenis/dist/lenis.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #352a44;
+  --color-body: rgba(7, 8, 7, 0.9);
+  --color-cream: #faf2ea;
+  --color-mint: #e9fff4;
+  --color-line: rgba(53, 42, 68, 0.12);
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-serif: var(--font-baskervville), Georgia, serif;
+
+  --radius-card: 24px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility shell {
+  width: 100%;
+  max-width: 1340px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 3vw, 30px);
+}
+
+@utility heading-xl {
+  font-size: clamp(44px, 5.6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.0375em;
+}
+
+@utility heading-lg {
+  font-size: clamp(34px, 3.4vw, 48px);
+  line-height: 1.2;
+}
+
+@utility heading-md {
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.2;
+}
+
+@utility heading-sm {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+@utility eyebrow {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@utility field {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: #fff;
+  padding: 14px 20px;
+  color: var(--color-body);
+
+  &::placeholder {
+    color: rgba(7, 8, 7, 0.55);
+  }
+}
+
+/*
+ * Scroll motion. <Motion /> adds data-shown when an element enters the view.
+ * Without JavaScript, or with reduced motion, everything is simply visible.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    translate: 0 70px;
+    transition:
+      opacity 1.1s ease-out,
+      translate 1.3s cubic-bezier(0.19, 1, 0.22, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .reveal[data-shown] {
+    opacity: 1;
+    translate: none;
+  }
+
+  li.reveal:nth-child(2) {
+    --delay: 120ms;
+  }
+
+  li.reveal:nth-child(3) {
+    --delay: 240ms;
+  }
+
+  li.reveal:nth-child(4) {
+    --delay: 360ms;
+  }
+
+  .rise-word {
+    display: inline-block;
+    /* Room for descenders and italic overhang, so letters are never cut. */
+    clip-path: inset(-0.15em -0.25em -0.3em);
+  }
+
+  .rise-word > span {
+    display: inline-block;
+    translate: 0 145%;
+    transition: translate 1.3s cubic-bezier(0.19, 1, 0.22, 1);
+    transition-delay: calc(var(--delay, 0ms) + var(--i) * 70ms);
+  }
+
+  .rise[data-shown] .rise-word > span {
+    translate: none;
+  }
+}
+
+/* Pinned intro: these follow the scroll position through --swap (0 to 1). */
+.scrub-out {
+  opacity: calc(1 - var(--swap) * 2.2);
+  translate: 0 calc(var(--swap) * -35vh);
+}
+
+.scrub-in > * {
+  --p: clamp(0, (var(--swap) - var(--n, 0) * 0.11) * 1.8, 1);
+  opacity: var(--p);
+  translate: 0 calc((1 - var(--p)) * 55vh);
+}
+
+.scrub-in > :nth-child(2) {
+  --n: 1;
+}
+
+.scrub-in > :nth-child(3) {
+  --n: 2;
+}
+
+.scrub-in > :nth-child(4) {
+  --n: 3;
+}
+
+.scrub-in > :nth-child(5) {
+  --n: 4;
+}
+
+/*
+ * Mobile menu. `display` and `overlay` are in the transition so the panel stays
+ * on screen while it slides out.
+ */
+html:has(.drawer[open]) {
+  overflow: hidden;
+}
+
+.drawer {
+  translate: -100% 0;
+  transition:
+    translate 0.6s cubic-bezier(0.32, 0.72, 0, 1),
+    display 0.6s allow-discrete,
+    overlay 0.6s allow-discrete;
+}
+
+.drawer::backdrop {
+  background: rgba(53, 42, 68, 0.45);
+  opacity: 0;
+  transition:
+    opacity 0.6s ease,
+    display 0.6s allow-discrete,
+    overlay 0.6s allow-discrete;
+}
+
+.drawer[open] {
+  translate: 0 0;
+}
+
+.drawer[open]::backdrop {
+  opacity: 1;
+}
+
+.drawer[open] .drawer-item {
+  transition:
+    opacity 0.6s ease-out,
+    translate 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+  transition-delay: calc(120ms + var(--i) * 60ms);
+}
+
+@starting-style {
+  .drawer[open] {
+    translate: -100% 0;
+  }
+
+  .drawer[open]::backdrop {
+    opacity: 0;
+  }
+
+  .drawer[open] .drawer-item {
+    opacity: 0;
+    translate: 0 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scrub-out,
+  .scrub-in > * {
+    translate: none;
+  }
+
+  .drawer,
+  .drawer::backdrop,
+  .drawer[open] .drawer-item {
+    transition: none;
+  }
 }
